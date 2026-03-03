@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Suhas Kumar</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --surface: #111111;
+    --border: #1e1e1e;
+    --accent: #7eb8f7;
+    --accent2: #7b61ff;
+    --text: #e8e8e8;
+    --muted: #555;
+    --dim: #333;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Mono', monospace;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Subtle grid background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: 
+      linear-gradient(rgba(126,184,247,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(126,184,247,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 32px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* NAV */
+  nav {
+    padding: 28px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.1rem;
+    letter-spacing: -0.02em;
+  }
+
+  .nav-logo span { color: var(--accent); }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--accent); }
+
+  /* HERO */
+  .hero {
+    padding: 100px 0 80px;
+  }
+
+  .hero-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 24px;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards;
+  }
+
+  .hero-name {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(3rem, 8vw, 5.5rem);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    margin-bottom: 32px;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.1s ease forwards;
+  }
+
+  .hero-name .line2 {
+    color: transparent;
+    -webkit-text-stroke: 1px var(--dim);
+  }
+
+  .hero-bio {
+    max-width: 500px;
+    font-size: 0.85rem;
+    line-height: 1.8;
+    color: #888;
+    margin-bottom: 48px;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.2s ease forwards;
+  }
+
+  .hero-links {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.3s ease forwards;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 24px;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: all 0.2s;
+    cursor: pointer;
+    border: none;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #0a1628;
+    font-weight: 500;
+  }
+
+  .btn-primary:hover {
+    background: #fff;
+    transform: translateY(-2px);
+  }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+
+  .btn-ghost:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    transform: translateY(-2px);
+  }
+
+  /* SECTIONS */
+  section {
+    padding: 80px 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 48px;
+  }
+
+  .section-num {
+    font-size: 0.65rem;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+  }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  /* TIMELINE */
+  .timeline {
+    position: relative;
+    padding-left: 32px;
+  }
+
+  /* The vertical line */
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 7px;
+    top: 8px;
+    bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--accent), transparent);
+  }
+
+  .tl-item {
+    position: relative;
+    margin-bottom: 40px;
+  }
+
+  .tl-item:last-child {
+    margin-bottom: 0;
+  }
+
+  /* The dot on the line */
+  .tl-dot {
+    position: absolute;
+    left: -29px;
+    top: 18px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 2px solid var(--accent);
+    background: var(--bg);
+    transition: background 0.2s, box-shadow 0.2s;
+    z-index: 1;
+  }
+
+  .tl-item:hover .tl-dot,
+  .tl-item.open .tl-dot {
+    background: var(--accent);
+    box-shadow: 0 0 12px rgba(126,184,247,0.5);
+  }
+
+  /* The card */
+  .exp-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+
+  .exp-card:hover {
+    border-color: var(--accent);
+  }
+
+  .exp-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 20px 24px;
+    cursor: pointer;
+    gap: 16px;
+  }
+
+  .exp-left {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    flex: 1;
+  }
+
+  .exp-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .exp-info {}
+
+  .exp-company {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    margin-bottom: 3px;
+  }
+
+  .exp-role {
+    font-size: 0.73rem;
+    color: #777;
+  }
+
+  .exp-meta {
+    text-align: right;
+    flex-shrink: 0;
+  }
+
+  .exp-date {
+    font-size: 0.63rem;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+    display: block;
+    margin-bottom: 6px;
+  }
+
+  .exp-toggle {
+    font-size: 0.63rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    user-select: none;
+  }
+
+  .exp-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease;
+  }
+
+  .exp-body.open {
+    max-height: 500px;
+    padding-bottom: 20px;
+  }
+
+  .exp-bullets {
+    padding: 4px 24px 0 74px;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .exp-bullets li {
+    font-size: 0.77rem;
+    line-height: 1.6;
+    color: #888;
+    padding-left: 16px;
+    position: relative;
+  }
+
+  .exp-bullets li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-size: 0.7rem;
+  }
+
+  /* EDUCATION */
+  .edu-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 24px;
+    margin-bottom: 2px;
+  }
+
+  .edu-degree {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .edu-school {
+    font-size: 0.75rem;
+    color: #777;
+    margin-bottom: 10px;
+  }
+
+  .tag {
+    display: inline-block;
+    padding: 3px 10px;
+    background: rgba(126,184,247,0.08);
+    color: var(--accent);
+    border-radius: 3px;
+    font-size: 0.65rem;
+    letter-spacing: 0.05em;
+    margin: 2px;
+  }
+
+  .edu-gpa {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--accent);
+    text-align: right;
+  }
+
+  .edu-gpa-label {
+    font-size: 0.65rem;
+    color: var(--muted);
+    text-align: right;
+    margin-top: 4px;
+  }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 40px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-note {
+    font-size: 0.7rem;
+    color: var(--muted);
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 20px;
+  }
+
+  .footer-links a {
+    font-size: 0.7rem;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--accent); }
+
+  /* CURSOR DOT */
+  .cursor {
+    width: 6px; height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.15s ease;
+    mix-blend-mode: difference;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* STATUS BADGE */
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border: 1px solid rgba(126,184,247,0.2);
+    border-radius: 100px;
+    font-size: 0.65rem;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+    margin-bottom: 28px;
+    opacity: 0;
+    animation: fadeUp 0.5s ease forwards;
+  }
+
+  .status-dot {
+    width: 6px; height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  @media (max-width: 600px) {
+    .hero-name { font-size: 3rem; }
+    .exp-bullets { padding-left: 28px; }
+    .edu-card { flex-direction: column; }
+    .edu-gpa { text-align: left; }
+    footer { flex-direction: column; gap: 16px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+
+<div class="container">
+  <nav>
+    <div class="nav-logo">SK<span>.</span></div>
+    <ul class="nav-links">
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="https://linkedin.com/in/suhaskumar04" target="_blank">LinkedIn</a></li>
+      <li><a href="https://github.com/SuhasKumar04" target="_blank">GitHub</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="status">
+      <div class="status-dot"></div>
+      M.S. Computer Science @ Georgia Tech
+    </div>
+    <div class="hero-label">Software Engineer & ML Researcher</div>
+    <h1 class="hero-name">
+      Suhas<br>
+      <span class="line2">Kumar</span>
+    </h1>
+    <p class="hero-bio">
+      Building at the intersection of ML and systems — from robotics at GTRI to cross-platform features at Meta. Incoming ML Intern at Apple, Summer 2026.
+    </p>
+    <div class="hero-links">
+      <a href="https://linkedin.com/in/suhaskumar04" target="_blank" class="btn btn-primary">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        LinkedIn
+      </a>
+      <a href="https://github.com/SuhasKumar04" target="_blank" class="btn btn-ghost">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+        GitHub
+      </a>
+      <a href="mailto:suhas.sunny04@gmail.com" class="btn btn-ghost">
+        suhas.sunny04@gmail.com
+      </a>
+    </div>
+  </div>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="section-header reveal">
+      <span class="section-num">01</span>
+      <h2 class="section-title">Experience</h2>
+    </div>
+
+    <div class="timeline">
+
+      <!-- Apple -->
+      <div class="tl-item reveal">
+        <div class="tl-dot"></div>
+        <div class="exp-card">
+          <div class="exp-header" onclick="toggle(this)">
+            <div class="exp-left">
+              <div class="exp-icon" style="background:rgba(255,255,255,0.06);">🍎</div>
+              <div class="exp-info">
+                <div class="exp-company">Apple</div>
+                <div class="exp-role">Machine Learning Intern</div>
+              </div>
+            </div>
+            <div class="exp-meta">
+              <span class="exp-date">SUMMER 2026</span>
+              <div class="exp-toggle">Incoming ↓</div>
+            </div>
+          </div>
+          <div class="exp-body">
+            <ul class="exp-bullets">
+              <li>Incoming Machine Learning Intern — Cupertino, CA</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Meta -->
+      <div class="tl-item reveal">
+        <div class="tl-dot"></div>
+        <div class="exp-card">
+          <div class="exp-header" onclick="toggle(this)">
+            <div class="exp-left">
+              <div class="exp-icon" style="background:rgba(0,120,255,0.1);">📘</div>
+              <div class="exp-info">
+                <div class="exp-company">Meta</div>
+                <div class="exp-role">Software Engineer Intern · Content Liquidity Team</div>
+              </div>
+            </div>
+            <div class="exp-meta">
+              <span class="exp-date">MAY – AUG 2025</span>
+              <div class="exp-toggle">Expand ↓</div>
+            </div>
+          </div>
+          <div class="exp-body">
+            <ul class="exp-bullets">
+              <li>Led full-stack cross-posting rollout across Meta's Family of Apps (Facebook + Instagram)</li>
+              <li>Designed PHP mutators, observers, and GraphQL APIs to eliminate over/under-fetching</li>
+              <li>Built dynamic Swift-based iOS UI for cross-posting workflows</li>
+              <li>A/B experiments lifted user satisfaction 15% and reduced app regressions 10%</li>
+              <li>Built internal React + GraphQL tool for secure secondary-account data lookup</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- GT TA -->
+      <div class="tl-item reveal">
+        <div class="tl-dot"></div>
+        <div class="exp-card">
+          <div class="exp-header" onclick="toggle(this)">
+            <div class="exp-left">
+              <div class="exp-icon" style="background:rgba(126,184,247,0.1);">🎓</div>
+              <div class="exp-info">
+                <div class="exp-company">Georgia Institute of Technology</div>
+                <div class="exp-role">Graduate Teaching Assistant · CS 3251 — Computer Networking</div>
+              </div>
+            </div>
+            <div class="exp-meta">
+              <span class="exp-date">ONGOING</span>
+              <div class="exp-toggle">Expand ↓</div>
+            </div>
+          </div>
+          <div class="exp-body">
+            <ul class="exp-bullets">
+              <li>TA for CS 3251 (Computer Networking) as part of M.S. program</li>
+              <li>Supporting coursework, office hours, and student success at Georgia Tech</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ciena -->
+      <div class="tl-item reveal">
+        <div class="tl-dot"></div>
+        <div class="exp-card">
+          <div class="exp-header" onclick="toggle(this)">
+            <div class="exp-left">
+              <div class="exp-icon" style="background:rgba(123,97,255,0.1);">📡</div>
+              <div class="exp-info">
+                <div class="exp-company">Ciena</div>
+                <div class="exp-role">Software Engineer Intern</div>
+              </div>
+            </div>
+            <div class="exp-meta">
+              <span class="exp-date">MAY 2024 – PRESENT</span>
+              <div class="exp-toggle">Expand ↓</div>
+            </div>
+          </div>
+          <div class="exp-body">
+            <ul class="exp-bullets">
+              <li>Reduced optical server startup runtime by 11% via Python/C++ data structure optimization</li>
+              <li>Enhanced performance with multithreading, process control, and memory management</li>
+              <li>Eliminated internal system crashes with C++, Python, and YANG architectural fixes</li>
+              <li>Improved Jenkins automated test efficiency by 23%</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- GTRI -->
+      <div class="tl-item reveal">
+        <div class="tl-dot"></div>
+        <div class="exp-card">
+          <div class="exp-header" onclick="toggle(this)">
+            <div class="exp-left">
+              <div class="exp-icon" style="background:rgba(255,190,0,0.1);">🤖</div>
+              <div class="exp-info">
+                <div class="exp-company">Georgia Tech Research Institute</div>
+                <div class="exp-role">Software Engineer Intern</div>
+              </div>
+            </div>
+            <div class="exp-meta">
+              <span class="exp-date">MAR – MAY 2024</span>
+              <div class="exp-toggle">Expand ↓</div>
+            </div>
+          </div>
+          <div class="exp-body">
+            <ul class="exp-bullets">
+              <li>Automated test cases with Python scripts; built Power BI interactive dashboards</li>
+              <li>Improved search algorithmic efficiency 8% via C++/Python paired with ROS and sensors</li>
+              <li>Used RVIZ for robotic simulation, visualization, and performance evaluation</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Aflac -->
+      <div class="tl-item reveal">
+        <div class="tl-dot"></div>
+        <div class="exp-card">
+          <div class="exp-header" onclick="toggle(this)">
+            <div class="exp-left">
+              <div class="exp-icon" style="background:rgba(255,100,100,0.08);">🦆</div>
+              <div class="exp-info">
+                <div class="exp-company">Aflac</div>
+                <div class="exp-role">Software Engineer Intern</div>
+              </div>
+            </div>
+            <div class="exp-meta">
+              <span class="exp-date">MAY – AUG 2023</span>
+              <div class="exp-toggle">Expand ↓</div>
+            </div>
+          </div>
+          <div class="exp-body">
+            <ul class="exp-bullets">
+              <li>Led cross-functional projects (25 employees) using real-time SQL filters to cut search time</li>
+              <li>Built full-stack features with Angular, Python, Java, and SQL</li>
+              <li>Used AWS cloud for customer data storage and pipelining</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <div class="section-header reveal">
+      <span class="section-num">02</span>
+      <h2 class="section-title">Education</h2>
+    </div>
+
+    <div class="edu-card reveal" style="margin-bottom: 2px;">
+      <div>
+        <div class="edu-degree">M.S. Computer Science</div>
+        <div class="edu-school">Georgia Institute of Technology · Expected Dec 2026</div>
+        <span class="tag">Machine Learning</span>
+        <span class="tag">Dean's List</span>
+        <span class="tag">Teaching Assistant</span>
+      </div>
+      <div>
+      </div>
+    </div>
+
+    <div class="edu-card reveal">
+      <div>
+        <div class="edu-degree">B.S. Computer Science</div>
+        <div class="edu-school">Georgia Institute of Technology · Aug 2022 – May 2025</div>
+        <span class="tag">AI</span>
+        <span class="tag">Info/Internetworks</span>
+        <span class="tag">Economics Minor</span>
+        <span class="tag">Zell Miller Scholar</span>
+      </div>
+      <div>
+      </div>
+    </div>
+
+  </section>
+
+  <footer>
+    <div class="footer-note">© 2026 Suhas Kumar · Atlanta, GA</div>
+    <div class="footer-links">
+      <a href="https://linkedin.com/in/suhaskumar04" target="_blank">LinkedIn</a>
+      <a href="https://github.com/SuhasKumar04" target="_blank">GitHub</a>
+      <a href="mailto:suhas.sunny04@gmail.com">Email</a>
+    </div>
+  </footer>
+</div>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  document.addEventListener('mousemove', e => {
+    cursor.style.left = e.clientX - 3 + 'px';
+    cursor.style.top = e.clientY - 3 + 'px';
+  });
+
+  document.querySelectorAll('a, .exp-header, .btn').forEach(el => {
+    el.addEventListener('mouseenter', () => cursor.style.transform = 'scale(3)');
+    el.addEventListener('mouseleave', () => cursor.style.transform = 'scale(1)');
+  });
+
+  // Toggle expand
+  function toggle(header) {
+    const body = header.nextElementSibling;
+    const label = header.querySelector('.exp-toggle');
+    const isOpen = body.classList.contains('open');
+    body.classList.toggle('open');
+    label.textContent = isOpen ? 'Expand ↓' : 'Collapse ↑';
+    const card = header.parentElement;
+    card.style.borderColor = isOpen ? '' : 'var(--accent)';
+    const tlItem = card.parentElement;
+    tlItem.classList.toggle('open', !isOpen);
+  }
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 60);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(r => observer.observe(r));
+</script>
+</body>
+</html>
